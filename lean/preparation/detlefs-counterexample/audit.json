@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The prime 13 qualifies at equality. At n = 1, no natural prime divides n, so the universal prime-divisor condition holds vacuously. The outer guard excludes zero.",
+      "clause": "roughness",
+      "conclusion": "Every qualifying prime divisor of n satisfies the inclusive bound. This predicate forms the left side of the biconditional.",
+      "definitions": "The source's prime divisor of n is expressed by Nat.Prime p together with p ∣ n. The phrase at least 13 is expressed by 13 ≤ p.",
+      "dependencies": "The declared Mathlib.Data.Nat.Prime.Basic import provides Nat.Prime, with natural order and divisibility in the pinned Lean and Mathlib profile.",
+      "hypotheses": "Primality and divisibility are the premises of the inner implication. Positivity is supplied by the quantified claim and applies to n.",
+      "nonvacuity": "Take n = 13 and p = 13. The outer positivity and both inner premises hold, so the lower bound is tested at its endpoint.",
+      "quantifiers": "For a fixed positive natural n in the outer claim, every natural p is considered. The prime-divisor quantifier sits inside the predicate applied to that n.",
+      "scope_and_credit": "This models 13-roughness as named in OEIS A008365 %N. The README separately credits Detlefs for the characterization built on this predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the remainder is 1 and the first branch holds. The remainder at n = 17 is 1681, outside all four alternatives.",
+      "clause": "residues",
+      "conclusion": "inResidueSet n holds exactly when one of the four equalities holds, giving the right side of the source biconditional.",
+      "definitions": "Natural exponentiation by 24 followed by remainder on division by 2310 gives a canonical representative. The equalities enumerate exactly 1, 421, 631, and 841.",
+      "dependencies": "Only natural numbers, their exponentiation and remainder, equality, and propositional disjunction are used in inResidueSet under the pinned profile.",
+      "hypotheses": "The fixed divisor 2310 is positive. The statement applies the remainder predicate to positive n and introduces no coprimality or primality premise on n.",
+      "nonvacuity": "The allowed value 1 occurs at a positive input, and n = 13 also gives an allowed value, 841. At n = 17 the predicate is false.",
+      "quantifiers": "The remainder is computed for the same n as the roughness predicate. Four alternatives over a single remainder express membership in the finite set.",
+      "scope_and_credit": "The four alternatives are the ones in Detlefs's 2011 comment. Rodríguez's later five-residue correction includes 1681 and has a separate statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is outside the quantified domain in both presentations. At one, each side is true. At seventeen, roughness is true and residue membership is false.",
+      "clause": "quantified-equivalence",
+      "conclusion": "Lean's Iff contains both directions. Every positive 13-rough n would have a listed remainder, and every positive n with a listed remainder would be 13-rough.",
+      "definitions": "The guard restricts Nat to the positive integers of the source. The two sides apply the exact prime-divisor and four-remainder predicates to the same n.",
+      "dependencies": "The biconditional uses the two locally defined predicates, natural positivity and Lean's Iff. The frozen module uses the same definitions and quantifier structure.",
+      "hypotheses": "The sole outer premise is 0 < n. There is no restriction to prime n, a residue class, or a preselected set of possible counterexamples.",
+      "nonvacuity": "The positivity guard holds at 1, 13, and 17. In particular 17 is in the claim's domain even though the predicate on the right fails there.",
+      "quantifiers": "The claim first quantifies over all natural n, then assumes 0 < n, then asserts the biconditional. The p quantifier belongs to its left predicate.",
+      "scope_and_credit": "The full equivalence is the README's expansion of the historical OEIS characterization. A failure of either implication at one admissible n suffices for the refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The biconditional at n = 1 is true and is compatible with the target. The case n = 17 makes its rough-to-residue implication fail, which suffices.",
+      "clause": "negation",
+      "conclusion": "The universal equivalence is false. The target neither requires a failure at every positive n nor asserts that each implication fails.",
+      "definitions": "The Lean definition unfolds to ¬ (∀ n : ℕ, 0 < n → (isRough13 n ↔ inResidueSet n)). This is the affirmative answer to the README's question.",
+      "dependencies": "The prior frozen lemma is a source comparison. The instance target imports Mathlib alone and contains only definitions, so the replay must furnish a checked proof for that proposition.",
+      "hypotheses": "To prove this negation one may assume the whole original claim and derive False. The target adds no standing hypothesis or special-case conclusion.",
+      "nonvacuity": "Seventeen is positive and prime. Its only prime divisor is 17, and its twenty-fourth power has remainder 1681. The conjunction of roughness and failed residue membership is the prior counterexample.",
+      "quantifiers": "Negation is outside detlefsFourResidueClaim, which contains the entire quantification over n and the positivity guard. The target is a closed proposition.",
+      "scope_and_credit": "The README credits Gary Detlefs for the original conjecture, Eiver Rodríguez for the documented counterexample, and Trureturing for the frozen proof. This instance exercises wishpool_solution for the negated claim and carries no new research credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded, one has an empty prime-divisor set, and the lower bound on an actual prime divisor includes 13. These checks preserve the original domain and thresholds.",
+      "clause": "boundaries",
+      "conclusion": "At n = 1 both sides of the biconditional hold. At n = 13 the roughness predicate accepts its prime divisor at equality.",
+      "definitions": "The same two predicates apply at one. A prime divisor of 1 would have to equal 1, which is not prime, and the natural remainder of 1 ^ 24 by 2310 is 1.",
+      "dependencies": "These checks use the pinned natural primality and divisibility definitions and elementary natural arithmetic. No extra boundary hypothesis appears in the proposition.",
+      "hypotheses": "The guard 0 < n is strict at zero. Inside the domain, the roughness test uses the inclusive 13 ≤ p condition for each qualifying prime divisor.",
+      "nonvacuity": "One inhabits the outer domain. The example n = p = 13 shows the prime-divisor premises can hold. The residue predicate also admits a positive example at one.",
+      "quantifiers": "The positive guard under ∀ n includes the domain minimum n = 1. For that n the roughness definition still quantifies over every natural prime divisor.",
+      "scope_and_credit": "The boundary behavior is part of the source's positive 13-rough characterization. The negated claim needs a counterexample within this same domain, supplied by the prior result at 17.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6eb0b3f9da770f7589d49ba4ff5af59127ad740079665ec3b09aa3a9125a2cf3",
+  "repository": "the-omega-institute/lean4human-prover-example-a008365-counterexample",
+  "reviewer_operation": "sshx-counterexample-audit-0918d3b2-5376-47ee-8046-3f30183e0135",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the complete README.md blob 3372a5d6f261ada784d09ffd3e650d6bec7682d1 at commit 43e105e47b06d50d2953f2ceaf952453727a3def, including the opening description, Question, and Prior result and submission. The positive-integer domain and both implications are explicit in the source. The Lean definitions preserve all prime divisors with the inclusive threshold, the exponent and modulus, and the four original residues. The registered answer negates the entire guarded universal biconditional. OEIS A008365 %N supplies the positive 13-rough domain and its December 30, 2011 %C credits Gary Detlefs with the four residues. The September 15, 2026 %C credits Eiver Rodríguez with recording the counterexample 17 and the five-residue correction. The pinned template book at 6dcdb62dce8a87f7a05541cca9382d79bdf45e16, chapter 2, Finite certificates, cites the Trureturing theorem at 8a24ea4e79de962725aab9d9b49cc605fcc211d8. I compared the module and its frozen declaration record, statement ID sha256:da99565bba3127af0f5731e6fe748b58bcb211359ca3816d8c12fdb7559ae549. Its three supporting definitions agree with the target up to namespace and renaming of claim. Its kernel-checked result applies the rough-to-residue implication at 17, whose residue is 1681, and obtains a contradiction. The README spends its final section crediting and linking this known result, stating the positive proof submission path, and identifying the companion disproof. The target kind is the two-sided question format for a workflow fixture with a public known answer and zero research credit. The source question covers the historical four-residue claim. The five-residue correction and the least-counterexample property have their own scope. The short reading labels refer to the characterization stated in the bound README, which supplies the formula and the limits of the replay.",
+  "source_digest": "f0d637c239fe2e289417b7b9b168c8cb01586f78b09b0a9e10e3859660d104b1",
+  "target_id": "detlefs-counterexample"
+}
