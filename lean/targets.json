@@ -8,5 +8,58 @@
   "harness_revision": "55048672a6a06975ea8b588e2d4e93f374581cda",
   "repository": "the-omega-institute/lean4human-prover-example-a008365-counterexample",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "detlefs-counterexample": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The universal four-residue characterization of the positive 13-rough integers is false.",
+          "title": "Is the Detlefs characterization false?",
+          "value": "Check whether the 2011 conjecture has a counterexample.\n\nA checked affirmative answer replays the frozen refutation and exercises the positive proof submission path.\n\nGary Detlefs posed the conjecture. Eiver Rodríguez and the frozen Trureturing result document the counterexample. The replay carries no research credit."
+        },
+        "zh": {
+          "statement": "对于所有正整数的四余数等价刻画不成立。",
+          "title": "Detlefs 四余数刻画是否不成立？",
+          "value": "判定 2011 年猜想是否存在反例。\n\n用已有反例核验该否定命题的正向证明。\n\nGary Detlefs 提出猜想。Eiver Rodríguez 与 Trureturing 的冻结结果记录了反例。这项历史重演无研究贡献积分。"
+        }
+      },
+      "review": {
+        "boundary_cases": "The guard 0 < n excludes zero. At n = 1 the prime-divisor condition is vacuous and the remainder is 1. The inclusive lower bound allows p = 13.",
+        "correspondence": {
+          "conclusion": "The complete universally quantified equivalence is negated.",
+          "correspondence": "The README defines the original universal biconditional, gives its domain and residue set, and asks whether the whole proposition is false. The Lean target negates the entire original proposition.",
+          "definitions": "isRough13 requires that every natural prime divisor be at least 13. inResidueSet uses the natural remainder after division by 2310 and an explicit disjunction over the four listed values.",
+          "hypotheses": "The only outer hypothesis is 0 < n. Primality and divisibility condition the inner prime-divisor test.",
+          "reviewer": "sshx-counterexample-audit-0918d3b2-5376-47ee-8046-3f30183e0135",
+          "scope": "This historical replay tests the positive submission path for the negation. The result gives a counterexample to the original biconditional. The corrected characterization and minimality are outside the question.",
+          "source_statement": "The universal four-residue characterization of the positive 13-rough integers is false."
+        },
+        "dependencies": "Mathlib.Data.Nat.Prime.Basic from the pinned Mathlib profile supplies natural primality and natural arithmetic. The proposition has no Trureturing imports. The known disproof is credited as prior evidence.",
+        "domains": "First quantify over each natural n with 0 < n. The roughness test then quantifies over every natural p and imposes the lower bound 13 on p only when p is prime and divides n.",
+        "evidence": {
+          "audit_sha256": "5c4936cb4ad9f1a787bbf473d55b8ecffa565769f6688d6d1336b37de87e61ba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6eb0b3f9da770f7589d49ba4ff5af59127ad740079665ec3b09aa3a9125a2cf3"
+        },
+        "nonvacuity": "The outer positivity assumption holds at n = 1 and n = 13. The prime-divisor test applies, for example, to p = 13 at n = 13. Neither premise contains a residue condition.",
+        "preparer": "counterexample-preparation-ee7d38c0-16d2-4d68-969a-954259d4af7f",
+        "reviewer": "sshx-counterexample-audit-0918d3b2-5376-47ee-8046-3f30183e0135",
+        "source_sha256": "f0d637c239fe2e289417b7b9b168c8cb01586f78b09b0a9e10e3859660d104b1",
+        "target_digest": "4cc7b2cf9a93c4fcbf9809fe29c2ae9c3fe0a2612b03d71bddb8dfe723c635e0"
+      },
+      "source": {
+        "authors": [
+          "Gary Detlefs",
+          "Eiver Rodríguez"
+        ],
+        "locator": "README.md, Question. The positive fixture asks whether the full universally quantified equivalence of the 2011 conjecture is false.",
+        "path": "README.md",
+        "prior_credit": "Gary Detlefs proposed the four-residue characterization at https://oeis.org/A008365/internal on December 30, 2011. Eiver Rodríguez recorded the n = 17 counterexample in the entry on September 15, 2026. Trureturing previously froze `theorem result : ¬ claim` as D5/S0/Certificates/DetlefsRoughResidueCharacterizationRefutation.result at 8a24ea4e79de962725aab9d9b49cc605fcc211d8. This historical replay carries no research contribution credit.",
+        "revision": "43e105e47b06d50d2953f2ceaf952453727a3def",
+        "sha256": "f0d637c239fe2e289417b7b9b168c8cb01586f78b09b0a9e10e3859660d104b1"
+      },
+      "state": "ready",
+      "target_digest": "4cc7b2cf9a93c4fcbf9809fe29c2ae9c3fe0a2612b03d71bddb8dfe723c635e0"
+    }
+  }
 }
